@@ -2902,8 +2902,8 @@ router.post('/manual-order/create', requirePerformanceAuth, async (req, res) => 
     const cashPayableAmount = Math.floor(totalAmount / 10) * 10;
     const cashRoundingAdjustment = Math.round((cashPayableAmount - totalAmount) * 100) / 100;
 
-    // Delivery settlement calculations: <= 180 DA is tax-free (courier keeps 100%)
-    const taxFreeThreshold = 180;
+    // Delivery settlement calculations: <= 200 DA is tax-free (courier keeps 100%)
+    const taxFreeThreshold = 200;
     const deliveryTax = deliveryFee <= taxFreeThreshold
       ? 0
       : Math.min(Math.round(deliveryFee * 0.15 * 100) / 100, 100);
