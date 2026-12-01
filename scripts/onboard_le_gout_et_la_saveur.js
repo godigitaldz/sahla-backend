@@ -80,8 +80,8 @@ const CATEGORIES = {
   PATES_3_FROMAGES: { id: 'e6007001-ca09-4000-8000-000000000009', cuisine: CUISINES.PATES, name: 'Pâtes aux 3 fromages', name_ar: 'لي بات بـ 3 فرماج', display_order: 88 },
   SEA_FOOD_PATES: { id: 'e6007001-ca10-4000-8000-000000000010', cuisine: CUISINES.PATES, name: 'Sea Food Mix sauce', name_ar: 'لي بات فواكه البحر', display_order: 89 },
   CORDON_BLEU: { id: 'e6007001-ca11-4000-8000-000000000011', cuisine: CUISINES.PLATS, name: 'Cordon Bleu', name_ar: 'كوردون بلو', display_order: 90 },
-  ASSIETTES_INDIEN: { id: 'e6007001-ca12-4000-8000-000000000012', cuisine: CUISINES.PLATS, name: 'Assiettes indien pakistanais', name_ar: 'صحن هندي باكستاني', display_order: 91 },
-  ASSIETTE_MIX_VIANDES: { id: 'e6007001-ca13-4000-8000-000000000013', cuisine: CUISINES.PLATS, name: 'Assiette mix viandes', name_ar: 'صحن لحوم مشكلة', display_order: 92 },
+  ASSIETTES_INDIEN: { id: 'e6007001-ca12-4000-8000-000000000012', cuisine: CUISINES.PLATS, name: 'Assiettes indien pakistanais', name_ar: 'طبق هندي باكستاني', display_order: 91 },
+  ASSIETTE_MIX_VIANDES: { id: 'e6007001-ca13-4000-8000-000000000013', cuisine: CUISINES.PLATS, name: 'Assiette mix viandes', name_ar: 'طبق لحوم مشكلة', display_order: 92 },
   POULET_PANE: { id: 'e6007001-ca14-4000-8000-000000000014', cuisine: CUISINES.PLATS, name: 'Poulet Pané', name_ar: 'بولي باني', display_order: 93 },
   POULET_CREME: { id: 'e6007001-ca15-4000-8000-000000000015', cuisine: CUISINES.PLATS, name: 'Poulet à la crème', name_ar: 'بولي بالكريمة', display_order: 94 },
   VERRINE: { id: 'e6007001-ca16-4000-8000-000000000016', cuisine: CUISINES.DESSERTS, name: 'Verrine', name_ar: 'فيرين', display_order: 95 },
@@ -91,11 +91,11 @@ const CATEGORIES = {
   COCKTAIL_FRUITS: { id: 'e6007001-ca20-4000-8000-000000000020', cuisine: CUISINES.BOISSONS_FROIDES, name: 'Cocktail de fruits naturel', name_ar: 'كوكتيل فواكه طبيعي', display_order: 99 },
   MOJITO: { id: 'e6007001-ca21-4000-8000-000000000021', cuisine: CUISINES.BOISSONS_FROIDES, name: 'Mojito', name_ar: 'موخيتو', display_order: 100 },
   PINA_COLADA: { id: 'e6007001-ca22-4000-8000-000000000022', cuisine: CUISINES.BOISSONS_FROIDES, name: 'Pina colada', name_ar: 'بينا كولادا', display_order: 101 },
-  CANETTE: { id: 'e6007001-ca23-4000-8000-000000000023', cuisine: CUISINES.BOISSONS_FROIDES, name: 'Canette', name_ar: 'كانيت', display_order: 102 },
   SMOOTHIE: { id: 'e6007001-ca24-4000-8000-000000000024', cuisine: CUISINES.BOISSONS_FROIDES, name: 'Smoothie', name_ar: 'سموذي', display_order: 103 },
 };
 
 const EXISTING_CATS = {
+  DRINKS: { id: '743a3403-a9a3-4c05-9c8f-07e181c43d6f', name: 'Drinks' },
   TACOS: { id: '34f33e8b-8bf2-4121-b905-3f9b1686d6c1', name: 'Tacos' },
   FAJITAS: { id: '584c8fdb-9d70-4bf1-ae89-40039baaf01e', name: 'Fajitas' },
   BURRITO: { id: '96d1c4d7-7d55-4517-99ec-cb51ecf81929', name: 'Burrito' },
@@ -340,8 +340,8 @@ function buildMenuItems() {
     variants: [
       { name: 'Normal 100g', name_ar: 'برغر نورمال 100غ', price: 500 },
       { name: 'Double fromage + œuf', name_ar: 'دوبل فرماج + بيض', price: 600 },
-      { name: 'Le maxi 200g + double fromage', name_ar: 'لو ماكسي 200غ + دوبل فرماج', price: 900 },
-      { name: 'Le super maxi 250g + double fromage + œuf + jambon de dinde ou poulet fumé', name_ar: 'لو سوبر ماكسي 250غ + دوبل فرماج + بيض + جامبون ديك رومي ولا بولي مدخن', price: 1200 },
+      { name: 'Le maxi 200g + double fromage', name_ar: 'ماكسي 200غ + دوبل فرماج', price: 900 },
+      { name: 'Le super maxi 250g + double fromage + œuf + jambon de dinde ou poulet fumé', name_ar: 'سوبر ماكسي 250غ + دوبل فرماج + بيض + جامبون ديك رومي ولا بولي مدخن', price: 1200 },
       { name: 'Chicken Burger', name_ar: 'تشيكن برغر (برغر بولي)', price: 450 },
       { name: 'Barbecue Burger', name_ar: 'باربكيو برغر', price: 750 },
       { name: 'KFC Burger', name_ar: 'برغر كنتاكي (KFC)', price: 500 },
@@ -427,8 +427,8 @@ function buildMenuItems() {
   // 8. Plats (Plats Cuisine, main names are categories)
   for (const [name, name_ar, price, cat, avail] of [
     ['Cordon Bleu', 'كوردون بلو', 1200, CATEGORIES.CORDON_BLEU, true],
-    ['Assiettes indien pakistanais', 'صحن هندي باكستاني', 1000, CATEGORIES.ASSIETTES_INDIEN, true],
-    ['Assiette mix viandes', 'صحن لحوم مشكلة', 0, CATEGORIES.ASSIETTE_MIX_VIANDES, false],
+    ['Assiettes indien pakistanais', 'طبق هندي باكستاني', 1000, CATEGORIES.ASSIETTES_INDIEN, true],
+    ['Assiette mix viandes', 'طبق لحوم مشكلة', 0, CATEGORIES.ASSIETTE_MIX_VIANDES, false],
     ['Poulet Pané', 'بولي باني', 900, CATEGORIES.POULET_PANE, true],
     ['Poulet à la crème', 'بولي بالكريمة', 1000, CATEGORIES.POULET_CREME, true],
   ]) {
@@ -498,30 +498,21 @@ function buildMenuItems() {
 
   // 10. Boissons Froides (Boissons Froides Cuisine, main names are categories)
   add({
-    name: 'Cocktail de fruits naturel',
-    name_ar: 'كوكتيل فواكه طبيعي',
-    price: 500,
+    name: 'Jus Naturelle',
+    name_ar: 'عصير طبيعي',
+    price: 300,
     cuisineId: CUISINES.BOISSONS_FROIDES,
-    catId: CATEGORIES.COCKTAIL_FRUITS.id,
-    catName: CATEGORIES.COCKTAIL_FRUITS.name,
-    is_drink: true,
+    catId: EXISTING_CATS.JUS.id,
+    catName: EXISTING_CATS.JUS.name,
+    is_drink: false,
+    variants: [
+      { name: 'Cocktail de fruits naturel', name_ar: 'كوكتيل فواكه طبيعي', price: 500 },
+      { name: 'Jus de fraises (prix selon saison)', name_ar: 'عصير فراولة (السعر حسب الموسم)', price: 400 },
+      { name: 'Jus de mangue', name_ar: 'عصير مانجو', price: 450 },
+      { name: 'Jus de citron', name_ar: 'عصير سيتروناد', price: 300 },
+      { name: 'Jus de banane', name_ar: 'عصير بانان', price: 400 },
+    ],
   });
-  for (const [name, name_ar, price] of [
-    ['Jus de fraises (prix selon saison)', 'عصير فراولة (السعر حسب الموسم)', 400],
-    ['Jus de mangue', 'عصير مانجو', 450],
-    ['Jus de citron', 'عصير سيتروناد', 300],
-    ['Jus de banane', 'عصير بانان', 400],
-  ]) {
-    add({
-      name,
-      name_ar,
-      price,
-      cuisineId: CUISINES.BOISSONS_FROIDES,
-      catId: EXISTING_CATS.JUS.id,
-      catName: EXISTING_CATS.JUS.name,
-      is_drink: true,
-    });
-  }
   add({
     name: 'Mojito',
     name_ar: 'موخيتو',
@@ -529,7 +520,7 @@ function buildMenuItems() {
     cuisineId: CUISINES.BOISSONS_FROIDES,
     catId: CATEGORIES.MOJITO.id,
     catName: CATEGORIES.MOJITO.name,
-    is_drink: true,
+    is_drink: false,
     variants: [
       { name: 'Nature', name_ar: 'طبيعي', price: 400 },
       { name: 'Fraises', name_ar: 'فراولة', price: 400 },
@@ -545,7 +536,7 @@ function buildMenuItems() {
     cuisineId: CUISINES.BOISSONS_FROIDES,
     catId: CATEGORIES.PINA_COLADA.id,
     catName: CATEGORIES.PINA_COLADA.name,
-    is_drink: true,
+    is_drink: false,
   });
   add({
     name: 'Milk-shake',
@@ -554,21 +545,12 @@ function buildMenuItems() {
     cuisineId: CUISINES.BOISSONS_FROIDES,
     catId: EXISTING_CATS.MILKSHAKES.id,
     catName: EXISTING_CATS.MILKSHAKES.name,
-    is_drink: true,
+    is_drink: false,
     variants: [
       { name: 'Banane', name_ar: 'بانان', price: 400 },
       { name: 'Chocolat', name_ar: 'شوكولا', price: 400 },
       { name: 'Oreo', name_ar: 'أوريو', price: 400 },
     ],
-  });
-  add({
-    name: 'Canette 24cl',
-    name_ar: 'كانيت 24 سل',
-    price: 100,
-    cuisineId: CUISINES.BOISSONS_FROIDES,
-    catId: CATEGORIES.CANETTE.id,
-    catName: CATEGORIES.CANETTE.name,
-    is_drink: true,
   });
   add({
     name: 'Smoothie',
@@ -577,6 +559,16 @@ function buildMenuItems() {
     cuisineId: CUISINES.BOISSONS_FROIDES,
     catId: CATEGORIES.SMOOTHIE.id,
     catName: CATEGORIES.SMOOTHIE.name,
+    is_drink: false,
+  });
+  // Canette 24cl is a drink (is_drink: true, category: Drinks)
+  add({
+    name: 'Canette 24cl',
+    name_ar: 'كانيت 24 سل',
+    price: 100,
+    cuisineId: null,
+    catId: EXISTING_CATS.DRINKS.id,
+    catName: EXISTING_CATS.DRINKS.name,
     is_drink: true,
   });
 
