@@ -69,7 +69,6 @@ const CUISINES = {
 };
 
 const CATEGORIES = {
-  // New categories
   VIENNOISERIE: { id: 'e6007001-ca01-4000-8000-000000000001', cuisine: CUISINES.MORNING_BREAKFAST, name: 'Viennoiserie', name_ar: 'فينوازري', display_order: 80 },
   SANDWICHES_FROIDS: { id: 'e6007001-ca02-4000-8000-000000000002', cuisine: CUISINES.FAST_FOOD, name: 'Sandwiches Froids', name_ar: 'سندويتشات باردة', display_order: 81 },
   BATBOUT: { id: 'e6007001-ca03-4000-8000-000000000003', cuisine: CUISINES.TUNISIEN, name: 'Batbout', name_ar: 'بطبوط', display_order: 82 },
@@ -210,8 +209,8 @@ function buildMenuItems() {
       cuisine_type_id: cuisineId,
       price,
       original_price: null,
-      image: '',
-      images: [],
+      image: LOGO_URL,
+      images: [LOGO_URL],
       is_available,
       is_featured: false,
       preparation_time: is_drink ? 5 : 15,
@@ -247,100 +246,109 @@ function buildMenuItems() {
     });
   };
 
-  // 1. Viennoiserie (Morning Breakfast Cuisine, 07:00 - 11:00)
-  const vienn = [
-    ['Croissant', 'كرواسون', 70],
-    ['Pain au chocolat', 'بان أو شوكولا', 70],
-    ['Pain suisse', 'بان سويس', 80],
-    ['Msemen', 'مسمن', 70],
-    ['Kessra', 'كسرة', 80],
-    ['Millefeuille', 'ميلفاي', 80],
-  ];
-  for (const [name, name_ar, price] of vienn) {
-    add({
-      name,
-      name_ar,
-      price,
-      cuisineId: CUISINES.MORNING_BREAKFAST,
-      catId: CATEGORIES.VIENNOISERIE.id,
-      catName: CATEGORIES.VIENNOISERIE.name,
-      schedule: true,
-    });
-  }
-
-  // 2. Sandwiches Froids (Fast Food Cuisine)
+  // 1. Viennoiserie (Grouped into 1 item with 6 variants so Viennoiserie category chip renders)
   add({
-    name: '3 Fromages',
-    name_ar: '3 فرماج',
-    price: 350,
+    name: 'Viennoiserie',
+    name_ar: 'فينوازري',
+    price: 70,
+    cuisineId: CUISINES.MORNING_BREAKFAST,
+    catId: CATEGORIES.VIENNOISERIE.id,
+    catName: CATEGORIES.VIENNOISERIE.name,
+    schedule: true,
+    variants: [
+      { name: 'Croissant', name_ar: 'كرواسون', price: 70 },
+      { name: 'Pain au chocolat', name_ar: 'بان أو شوكولا', price: 70 },
+      { name: 'Pain suisse', name_ar: 'بان سويس', price: 80 },
+      { name: 'Msemen', name_ar: 'مسمن', price: 70 },
+      { name: 'Kessra', name_ar: 'كسرة', price: 80 },
+      { name: 'Millefeuille', name_ar: 'ميلفاي', price: 80 },
+    ],
+  });
+
+  // 2. Sandwiches Froids (Grouped into 1 item with 6 variants + supplements for 3 Fromages)
+  add({
+    name: 'Sandwiches Froids',
+    name_ar: 'سندويتشات باردة',
+    price: 250,
     cuisineId: CUISINES.FAST_FOOD,
     catId: CATEGORIES.SANDWICHES_FROIDS.id,
     catName: CATEGORIES.SANDWICHES_FROIDS.name,
+    variants: [
+      { name: '3 Fromages', name_ar: '3 فرماج', price: 350 },
+      { name: 'Thon', name_ar: 'طون', price: 300 },
+      { name: 'Poulet gruyère', name_ar: 'بولي غرويير', price: 300 },
+      { name: 'Panetto', name_ar: 'بانيتو', price: 300 },
+      { name: 'Croissant salé', name_ar: 'كرواسون مالح', price: 250 },
+      { name: 'Club Poulet', name_ar: 'كلوب بولي', price: 250 },
+    ],
     supplements: [
-      { name: 'Thon', name_ar: 'طون', price: 100 },
-      { name: 'Poulet', name_ar: 'بولي', price: 100 },
+      { name: 'Thon (pour 3 Fromages)', name_ar: 'طون (لـ 3 فرماج)', price: 100 },
+      { name: 'Poulet (pour 3 Fromages)', name_ar: 'بولي (لـ 3 فرماج)', price: 100 },
     ],
   });
-  for (const [name, name_ar, price] of [
-    ['Thon', 'طون', 300],
-    ['Poulet gruyère', 'بولي غرويير', 300],
-    ['Panetto', 'بانيتو', 300],
-    ['Croissant salé', 'كرواسون مالح', 250],
-    ['Club Poulet', 'كلوب بولي', 250],
-  ]) {
-    add({
-      name,
-      name_ar,
-      price,
-      cuisineId: CUISINES.FAST_FOOD,
-      catId: CATEGORIES.SANDWICHES_FROIDS.id,
-      catName: CATEGORIES.SANDWICHES_FROIDS.name,
-    });
-  }
 
-  // 3. Tacos & Tex-Mex (Fast Food Cuisine)
-  for (const [name, name_ar, price, cat] of [
-    ['Tacos 150g poulet', 'طاكوس 150غ بولي', 450, EXISTING_CATS.TACOS],
-    ['Tacos 250g poulet', 'طاكوس 250غ بولي', 600, EXISTING_CATS.TACOS],
-    ['Tacos 150g viande', 'طاكوس 150غ لحم', 650, EXISTING_CATS.TACOS],
-    ['Tacos Maxi double viande + fromage', 'طاكوس ماكسي دوبل لحم + فرماج', 1000, EXISTING_CATS.TACOS],
-    ["L'indien Tandoori", 'الهندي تندوري (لانديان تندوري)', 600, EXISTING_CATS.TACOS],
-    ['Fajitas (Menu Complet : Fajitas + Frites + Boissons)', 'فاهيتا (موني كومبلي : فاهيتا + فريت + كازوز)', 650, EXISTING_CATS.FAJITAS],
-    ['Birria taco', 'بيريا طاكو', 700, EXISTING_CATS.TACOS],
-    ['Burrito', 'بوريتو', 650, EXISTING_CATS.BURRITO],
-    ['Quesadilla', 'كاساديا', 800, EXISTING_CATS.QUESADILLA],
-  ]) {
-    add({
-      name,
-      name_ar,
-      price,
-      cuisineId: CUISINES.FAST_FOOD,
-      catId: cat.id,
-      catName: cat.name,
-    });
-  }
+  // 3. Tacos & Tex-Mex
+  add({
+    name: 'Tacos',
+    name_ar: 'طاكوس',
+    price: 450,
+    cuisineId: CUISINES.FAST_FOOD,
+    catId: EXISTING_CATS.TACOS.id,
+    catName: EXISTING_CATS.TACOS.name,
+    variants: [
+      { name: 'Tacos 150g poulet', name_ar: 'طاكوس 150غ بولي', price: 450 },
+      { name: 'Tacos 250g poulet', name_ar: 'طاكوس 250غ بولي', price: 600 },
+      { name: 'Tacos 150g viande', name_ar: 'طاكوس 150غ لحم', price: 650 },
+      { name: 'Tacos Maxi double viande + fromage', name_ar: 'طاكوس ماكسي دوبل لحم + فرماج', price: 1000 },
+      { name: "L'indien Tandoori", name_ar: 'الهندي تندوري (لانديان تندوري)', price: 600 },
+      { name: 'Birria taco', name_ar: 'بيريا طاكو', price: 700 },
+    ],
+  });
+  add({
+    name: 'Fajitas (Menu Complet : Fajitas + Frites + Boissons)',
+    name_ar: 'فاهيتا (موني كومبلي : فاهيتا + فريت + كازوز)',
+    price: 650,
+    cuisineId: CUISINES.FAST_FOOD,
+    catId: EXISTING_CATS.FAJITAS.id,
+    catName: EXISTING_CATS.FAJITAS.name,
+  });
+  add({
+    name: 'Burrito',
+    name_ar: 'بوريتو',
+    price: 650,
+    cuisineId: CUISINES.FAST_FOOD,
+    catId: EXISTING_CATS.BURRITO.id,
+    catName: EXISTING_CATS.BURRITO.name,
+  });
+  add({
+    name: 'Quesadilla',
+    name_ar: 'كاساديا',
+    price: 800,
+    cuisineId: CUISINES.FAST_FOOD,
+    catId: EXISTING_CATS.QUESADILLA.id,
+    catName: EXISTING_CATS.QUESADILLA.name,
+  });
 
-  // 4. Burgers (Fast Food Cuisine)
-  for (const [name, name_ar, price] of [
-    ['Normal 100g', 'برغر نورمال 100غ', 500],
-    ['Double fromage + œuf', 'دوبل فرماج + بيض', 600],
-    ['Le maxi 200g + double fromage', 'لو ماكسي 200غ + دوبل فرماج', 900],
-    ['Le super maxi 250g + double fromage + œuf + jambon de dinde ou poulet fumé', 'لو سوبر ماكسي 250غ + دوبل فرماج + بيض + جامبون ديك رومي ولا بولي مدخن', 1200],
-    ['Chicken Burger', 'تشيكن برغر (برغر بولي)', 450],
-    ['Barbecue Burger', 'باربكيو برغر', 750],
-    ['KFC Burger', 'برغر كنتاكي (KFC)', 500],
-  ]) {
-    add({
-      name,
-      name_ar,
-      price,
-      cuisineId: CUISINES.FAST_FOOD,
-      catId: EXISTING_CATS.BURGER.id,
-      catName: EXISTING_CATS.BURGER.name,
-    });
-  }
+  // 4. Burgers (Grouped into 1 item with 7 variants so Burger category chip renders)
+  add({
+    name: 'Burgers',
+    name_ar: 'برغر',
+    price: 450,
+    cuisineId: CUISINES.FAST_FOOD,
+    catId: EXISTING_CATS.BURGER.id,
+    catName: EXISTING_CATS.BURGER.name,
+    variants: [
+      { name: 'Normal 100g', name_ar: 'برغر نورمال 100غ', price: 500 },
+      { name: 'Double fromage + œuf', name_ar: 'دوبل فرماج + بيض', price: 600 },
+      { name: 'Le maxi 200g + double fromage', name_ar: 'لو ماكسي 200غ + دوبل فرماج', price: 900 },
+      { name: 'Le super maxi 250g + double fromage + œuf + jambon de dinde ou poulet fumé', name_ar: 'لو سوبر ماكسي 250غ + دوبل فرماج + بيض + جامبون ديك رومي ولا بولي مدخن', price: 1200 },
+      { name: 'Chicken Burger', name_ar: 'تشيكن برغر (برغر بولي)', price: 450 },
+      { name: 'Barbecue Burger', name_ar: 'باربكيو برغر', price: 750 },
+      { name: 'KFC Burger', name_ar: 'برغر كنتاكي (KFC)', price: 500 },
+    ],
+  });
 
-  // 5. Menu Tunisien (Tunisien Cuisine, main names are categories)
+  // 5. Menu Tunisien (Main names are categories)
   add({
     name: 'Chapati',
     name_ar: 'شباتي',
@@ -382,22 +390,21 @@ function buildMenuItems() {
     catName: CATEGORIES.FRICASSEE.name,
   });
 
-  // 6. Salades (Fast Food Cuisine)
-  for (const [name, name_ar, price] of [
-    ['Salade César', 'سلطة سيزار', 800],
-    ['Salade Varié', 'سلطة مشكلة (فاريي)', 600],
-    ['Camembert pané (1 Pièce)', 'كامومبير باني (حبة وحدة)', 150],
-    ['Mozzarella pané (1 Pièce)', 'موزاريلا باني (حبة وحدة)', 150],
-  ]) {
-    add({
-      name,
-      name_ar,
-      price,
-      cuisineId: CUISINES.FAST_FOOD,
-      catId: EXISTING_CATS.SALADE.id,
-      catName: EXISTING_CATS.SALADE.name,
-    });
-  }
+  // 6. Salades (Grouped into 1 item with 4 variants so Salade category chip renders)
+  add({
+    name: 'Salades',
+    name_ar: 'سلطات',
+    price: 150,
+    cuisineId: CUISINES.FAST_FOOD,
+    catId: EXISTING_CATS.SALADE.id,
+    catName: EXISTING_CATS.SALADE.name,
+    variants: [
+      { name: 'Salade César', name_ar: 'سلطة سيزار', price: 800 },
+      { name: 'Salade Varié', name_ar: 'سلطة مشكلة (فاريي)', price: 600 },
+      { name: 'Camembert pané (1 Pièce)', name_ar: 'كامومبير باني (حبة وحدة)', price: 150 },
+      { name: 'Mozzarella pané (1 Pièce)', name_ar: 'موزاريلا باني (حبة وحدة)', price: 150 },
+    ],
+  });
 
   // 7. Pâtes (Pâtes Cuisine, main names are categories)
   for (const [name, name_ar, price, cat] of [
@@ -616,7 +623,6 @@ async function run() {
     { onConflict: 'id' }
   );
   if (profErr) throw new Error('user_profiles: ' + profErr.message);
-  console.log('Upserted user_profile (restaurant_owner):', ownerId);
 
   // 2. Create & Accept Restaurant Request
   const { error: reqErr } = await supabaseAdmin.from('restaurant_requests').upsert(
@@ -647,9 +653,8 @@ async function run() {
     { onConflict: 'id' }
   );
   if (reqErr) throw new Error('restaurant_requests: ' + reqErr.message);
-  console.log('Created & Approved restaurant_request:', REQUEST_ID);
 
-  // 3. Create / Upsert Restaurant
+  // 3. Create / Upsert Restaurant (is_open: false)
   const { error: restErr } = await supabaseAdmin.from('restaurants').upsert(
     {
       id: RESTAURANT_ID,
@@ -673,7 +678,7 @@ async function run() {
       delivery_fee: 0,
       minimum_order: 200,
       estimated_delivery_time: 30,
-      is_open: true,
+      is_open: false,
       is_featured: true,
       is_verified: true,
       is_new: true,
@@ -692,83 +697,8 @@ async function run() {
     { onConflict: 'id' }
   );
   if (restErr) throw new Error('restaurants: ' + restErr.message);
-  console.log('Upserted restaurant:', RESTAURANT_NAME, '->', RESTAURANT_ID);
 
-  // 4. Upsert Cuisines + Pin Morning Breakfast as #2 in home filter
-  const shiftOrders = [
-    { id: 'b4e30001-0000-4000-8000-000000000001', order: 3 }, // Bakery
-    { id: 'e5021b58-9273-4d84-a56a-05da539f79db', order: 4 }, // Fast Food
-    { id: '150e05cb-24c5-49bd-8dfa-cab1d5b870ba', order: 5 }, // Desserts
-    { id: '8e37ad82-4332-48d7-a248-d7aee9f0daec', order: 6 }, // Traditional
-    { id: 'd3e000fb-6124-4758-a2b7-3f14b92c35d1', order: 7 }, // Grills
-  ];
-  for (const s of shiftOrders) {
-    const { error: shErr } = await supabaseAdmin
-      .from('cuisine_types')
-      .update({ home_category_row_sort_order: s.order, updated_at: NOW })
-      .eq('id', s.id);
-    if (shErr) throw new Error('shift cuisine order: ' + shErr.message);
-  }
-
-  const newCuisines = [
-    {
-      id: CUISINES.MORNING_BREAKFAST,
-      name: 'Morning Breakfast',
-      name_ar: 'فطور الصباح',
-      name_latin: 'Morning Breakfast',
-      is_active: true,
-      display_order: 0,
-      pinned_to_home_category_row: true,
-      home_category_row_sort_order: 2,
-      updated_at: NOW,
-    },
-    {
-      id: CUISINES.PATES,
-      name: 'Pâtes',
-      name_ar: 'معجنات',
-      name_latin: 'Pâtes',
-      is_active: true,
-      display_order: 0,
-      pinned_to_home_category_row: false,
-      home_category_row_sort_order: 0,
-      updated_at: NOW,
-    },
-    {
-      id: CUISINES.PLATS,
-      name: 'Plats',
-      name_ar: 'أطباق',
-      name_latin: 'Plats',
-      is_active: true,
-      display_order: 0,
-      pinned_to_home_category_row: false,
-      home_category_row_sort_order: 0,
-      updated_at: NOW,
-    },
-    {
-      id: CUISINES.BOISSONS_FROIDES,
-      name: 'Boissons Froides',
-      name_ar: 'مشروبات باردة',
-      name_latin: 'Boissons Froides',
-      is_active: true,
-      display_order: 0,
-      pinned_to_home_category_row: false,
-      home_category_row_sort_order: 0,
-      updated_at: NOW,
-    },
-  ];
-
-  for (const c of newCuisines) {
-    const { error: cErr } = await supabaseAdmin.from('cuisine_types').upsert(c, { onConflict: 'id' });
-    if (cErr) throw new Error(`cuisine_types (${c.name}): ` + cErr.message);
-  }
-  // Activate Tunisien cuisine
-  await supabaseAdmin
-    .from('cuisine_types')
-    .update({ is_active: true, updated_at: NOW })
-    .eq('id', CUISINES.TUNISIEN);
-  console.log('Upserted cuisines & pinned Morning Breakfast as #2');
-
-  // 5. Upsert new categories
+  // 4. Upsert new categories
   for (const cat of Object.values(CATEGORIES)) {
     const { error: catErr } = await supabaseAdmin.from('categories').upsert(
       {
@@ -787,9 +717,14 @@ async function run() {
     );
     if (catErr) throw new Error(`categories (${cat.name}): ` + catErr.message);
   }
-  console.log(`Upserted ${Object.keys(CATEGORIES).length} new categories`);
 
-  // 6. Upsert all menu items in small batches of 5 to avoid trigger statement timeout
+  // 5. Replace menu items for Le Goût & La Saveur cleanly
+  const { error: delErr } = await supabaseAdmin
+    .from('menu_items')
+    .delete()
+    .eq('restaurant_id', RESTAURANT_ID);
+  if (delErr) throw new Error('delete old menu_items: ' + delErr.message);
+
   const menuItems = buildMenuItems();
   const batchSize = 5;
   for (let i = 0; i < menuItems.length; i += batchSize) {
@@ -801,7 +736,7 @@ async function run() {
     console.log(`  Upserted items ${i + 1}..${Math.min(i + batchSize, menuItems.length)}`);
   }
 
-  console.log(`Upserted ${menuItems.length} menu items for ${RESTAURANT_NAME}!`);
+  console.log(`Done! ${menuItems.length} menu items with proper grouped category variants.`);
 }
 
 run().catch((err) => {
