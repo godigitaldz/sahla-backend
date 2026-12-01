@@ -246,24 +246,25 @@ function buildMenuItems() {
     });
   };
 
-  // 1. Viennoiserie (Grouped into 1 item with 6 variants so Viennoiserie category chip renders)
-  add({
-    name: 'Viennoiserie',
-    name_ar: 'فينوازري',
-    price: 70,
-    cuisineId: CUISINES.MORNING_BREAKFAST,
-    catId: CATEGORIES.VIENNOISERIE.id,
-    catName: CATEGORIES.VIENNOISERIE.name,
-    schedule: true,
-    variants: [
-      { name: 'Croissant', name_ar: 'كرواسون', price: 70 },
-      { name: 'Pain au chocolat', name_ar: 'بان أو شوكولا', price: 70 },
-      { name: 'Pain suisse', name_ar: 'بان سويس', price: 80 },
-      { name: 'Msemen', name_ar: 'مسمن', price: 70 },
-      { name: 'Kessra', name_ar: 'كسرة', price: 80 },
-      { name: 'Millefeuille', name_ar: 'ميلفاي', price: 80 },
-    ],
-  });
+  // 1. Viennoiserie (Category under Morning Breakfast Cuisine, 6 individual menu items, 07:00 - 11:00)
+  for (const [name, name_ar, price] of [
+    ['Croissant', 'كرواسون', 70],
+    ['Pain au chocolat', 'بان أو شوكولا', 70],
+    ['Pain suisse', 'بان سويس', 80],
+    ['Msemen', 'مسمن', 70],
+    ['Kessra', 'كسرة', 80],
+    ['Millefeuille', 'ميلفاي', 80],
+  ]) {
+    add({
+      name,
+      name_ar,
+      price,
+      cuisineId: CUISINES.MORNING_BREAKFAST,
+      catId: CATEGORIES.VIENNOISERIE.id,
+      catName: CATEGORIES.VIENNOISERIE.name,
+      schedule: true,
+    });
+  }
 
   // 2. Sandwiches Froids (Grouped into 1 item with 6 variants + supplements for 3 Fromages)
   add({
