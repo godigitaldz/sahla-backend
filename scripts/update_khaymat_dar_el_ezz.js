@@ -9,6 +9,7 @@ const CUISINES = {
   GRILLS: 'd3e000fb-6124-4758-a2b7-3f14b92c35d1',
   FAST_FOOD: 'e5021b58-9273-4d84-a56a-05da539f79db',
   HEALTHY: '13a11997-2175-4057-9129-4f4b639d8db6',
+  ENTREES_FROIDES: 'ec1ec482-c001-4000-8000-000000000001',
 };
 
 const CATS = {
@@ -206,7 +207,6 @@ async function run() {
     buildRow({ id: newUuid(newIdx++), name: 'كمونية / كبدة مشرملة', name_latin: 'Kamounia / Kebda Mchermla', price: 700, cat: CATS.PLATS, cuisineId: CUISINES.TRADITIONAL, image: null, is_traditional: true }),
     buildRow({ id: newUuid(newIdx++), name: 'دوارة الخروف', name_latin: 'Douara', price: 600, cat: CATS.PLATS, cuisineId: CUISINES.TRADITIONAL, image: null, is_traditional: true }),
     buildRow({ id: '2b5f544c-5e9c-4f4e-9ddd-a411b2faa8c6', name: 'أرز بسمتي', name_latin: 'Riz Basmati', price: 300, cat: CATS.PLATS, cuisineId: CUISINES.TRADITIONAL, image: EXISTING_IMGS.RIZ }),
-    buildRow({ id: 'ec1ec482-b001-4000-8000-000000000099', name: 'لوبيا بالكرعين', name_latin: 'Loubia bel Kerain', price: 500, cat: CATS.PLATS, cuisineId: CUISINES.TRADITIONAL, image: null, is_traditional: true }),
     buildRow({ id: newUuid(newIdx++), name: 'جلبانة بكريات الدجاج', name_latin: 'Djelbana Boulettes Poulet', price: 600, cat: CATS.PLATS, cuisineId: CUISINES.TRADITIONAL, image: null }),
     buildRow({ id: newUuid(newIdx++), name: 'غراتان بالدجاج', name_latin: 'Gratin Poulet', price: 500, cat: CATS.PLATS, cuisineId: CUISINES.TRADITIONAL, image: EXISTING_IMGS.GRATIN }),
     buildRow({ id: newUuid(newIdx++), name: 'باستا 3 أجبان', name_latin: 'Pasta 3 Fromages', price: 500, cat: CATS.PLATS, cuisineId: CUISINES.TRADITIONAL, image: EXISTING_IMGS.PASTA }),
@@ -224,7 +224,7 @@ async function run() {
       name_latin: 'Salade',
       price: 250,
       cat: CATS.SALADE,
-      cuisineId: CUISINES.HEALTHY,
+      cuisineId: CUISINES.ENTREES_FROIDES,
       image: EXISTING_IMGS.SALADE,
       variants: [
         { name_ar: 'سلطة خضراء', name_latin: 'Salade Verte', price: 250 },
