@@ -57,6 +57,7 @@ const GLOBAL_SUPPS = [
   { id: 'dar-el-ezz-supp-lben', name: 'Lben', name_ar: 'لبن', name_latin: 'Lben', price: 70, category: 'Entrées', is_available: true, display_order: 1 },
   { id: 'dar-el-ezz-supp-kesra', name: 'Kesra', name_ar: 'كسرة', name_latin: 'Kesra', price: 100, category: 'Entrées', is_available: true, display_order: 2 },
   { id: 'dar-el-ezz-supp-fromages', name: 'Assiette Fromages', name_ar: 'طبق أجبان', name_latin: 'Assiette Fromages', price: 600, category: 'Entrées', is_available: true, display_order: 3 },
+  { id: 'dar-el-ezz-supp-cuisse-poulet', name: 'Cuisse de Poulet Rôtie', name_ar: 'فخذ دجاج متبل ومحمر', name_latin: 'Cuisse de Poulet Rôtie', price: 350, category: 'Chicken & Meat', is_available: true, display_order: 4 },
 ];
 
 function newUuid(n) {
