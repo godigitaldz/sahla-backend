@@ -25,6 +25,7 @@ const CATS = {
   BROCHETTES: { id: 'fcc80aee-b0f0-4c35-8a56-87047bbb028a', name: 'Brochettes' },
   CHICKEN_MEAT: { id: 'a2c95081-64f9-40ae-957d-131a351aeb7a', name: 'Chicken & Meat' },
   DRINKS: { id: '743a3403-a9a3-4c05-9c8f-07e181c43d6f', name: 'Drinks' },
+  JUS: { id: '1f46cba8-1001-4c1e-9000-000000000006', name: 'Jus' },
 };
 
 const EXISTING_IMGS = {
@@ -264,8 +265,20 @@ async function run() {
     buildRow({ id: '863a4eb3-e470-45f1-b7b0-67ed02978ea4', name: 'مشروب غازي (33 سل)', name_latin: 'Soda 33 cl', price: 100, cat: CATS.DRINKS, cuisineId: null, image: EXISTING_IMGS.SODA_33CL, is_drink: true }),
     buildRow({ id: '0c0a5aa4-9a4a-4cf8-a5a8-d0e996003a28', name: 'مشروب غازي (كانات)', name_latin: 'Canette 33 cl', price: 100, cat: CATS.DRINKS, cuisineId: null, image: EXISTING_IMGS.CANETTE, is_drink: true }),
     buildRow({ id: 'ac4a7e5a-30e0-484c-8a2d-a70ef8ca743b', name: 'مشروب غازي (1 ل)', name_latin: 'Soda 1 L', price: 150, cat: CATS.DRINKS, cuisineId: null, image: EXISTING_IMGS.SODA_1L, is_drink: true }),
-    buildRow({ id: 'ec1ec482-d001-4000-8000-000000000001', name: 'ليمون طبيعي', name_latin: 'Citronnade Naturelle', price: 250, cat: CATS.DRINKS, cuisineId: null, image: EXISTING_IMGS.JUS_NATUREL, is_drink: true }),
-    buildRow({ id: newUuid(newIdx++), name: 'عصير فواكه طبيعي', name_latin: 'Jus de Fruits Naturel', price: 250, cat: CATS.DRINKS, cuisineId: null, image: EXISTING_IMGS.JUS_NATUREL, is_drink: true }),
+    buildRow({
+      id: 'ec1ec482-d001-4000-8000-000000000001',
+      name: 'عصير طبيعي',
+      name_latin: 'Jus Naturel',
+      price: 250,
+      cat: CATS.JUS,
+      cuisineId: '95343bc8-9bdd-4e4f-9c21-e17e2c4213a2',
+      image: EXISTING_IMGS.JUS_NATUREL,
+      is_drink: false,
+      variants: [
+        { name_ar: 'فواكه', name_latin: 'Fruits', price: 250 },
+        { name_ar: 'ليمون', name_latin: 'Citron', price: 250 },
+      ],
+    }),
   ];
 
   const batchSize = 5;
