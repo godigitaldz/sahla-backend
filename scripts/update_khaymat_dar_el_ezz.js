@@ -262,7 +262,7 @@ async function run() {
         { name_ar: 'بروشات شيش كباب', name_latin: 'Brochettes Chiche Kebab', price: 150, image: EXISTING_IMGS.BROCHETTE_MARINI },
       ],
     }),
-    buildRow({ id: '3ef13438-4dd9-40c8-a928-e4599820a0df', name: 'لحم مفور', name_latin: 'Viande Vapeur', price: 1000, cat: CATS.CHICKEN_MEAT, cuisineId: CUISINES.TRADITIONAL, image: EXISTING_IMGS.VIANDE_VAPEUR, is_traditional: true }),
+    buildRow({ id: '3ef13438-4dd9-40c8-a928-e4599820a0df', name: 'لحم مفور', name_latin: 'Viande Vapeur', price: 1200, cat: CATS.CHICKEN_MEAT, cuisineId: CUISINES.TRADITIONAL, image: EXISTING_IMGS.VIANDE_VAPEUR, is_traditional: true }),
     buildRow({ id: '4f48c5ac-79b0-4d76-97cf-a86ec5786ea6', name: 'فخذ دجاج متبل ومحمر', name_latin: 'Cuisse de Poulet Rôtie', price: 350, cat: CATS.CHICKEN_MEAT, cuisineId: CUISINES.TRADITIONAL, image: EXISTING_IMGS.CUISSE_POULET }),
     buildRow({ id: '1cb4de5d-1437-435f-8d45-0e2f6f604c79', name: 'بوزلوف', name_latin: 'Bouzellouf', price: 1500, cat: CATS.CHICKEN_MEAT, cuisineId: CUISINES.TRADITIONAL, image: EXISTING_IMGS.BOUZELLOUF, is_traditional: true }),
 
