@@ -51,16 +51,12 @@ const EXISTING_IMGS = {
   JUS_NATUREL: 'https://pub-1c3c887b3e4646a1a2129e606543df48.r2.dev/Seven%20Eleven/Jus_Nature.png',
 };
 
-const GLOBAL_HMISS_SUPPLEMENT = {
-  id: 'dar-el-ezz-supp-hmiss',
-  name: 'Hmiss',
-  name_ar: 'حميص',
-  name_latin: 'Hmiss',
-  price: 200,
-  category: 'Entrées',
-  is_available: true,
-  display_order: 0,
-};
+const GLOBAL_SUPPS = [
+  { id: 'dar-el-ezz-supp-hmiss', name: 'Hmiss', name_ar: 'حميص', name_latin: 'Hmiss', price: 200, category: 'Entrées', is_available: true, display_order: 0 },
+  { id: 'dar-el-ezz-supp-lben', name: 'Lben', name_ar: 'لبن', name_latin: 'Lben', price: 70, category: 'Entrées', is_available: true, display_order: 1 },
+  { id: 'dar-el-ezz-supp-kesra', name: 'Kesra', name_ar: 'كسرة', name_latin: 'Kesra', price: 100, category: 'Entrées', is_available: true, display_order: 2 },
+  { id: 'dar-el-ezz-supp-fromages', name: 'Assiette Fromages', name_ar: 'طبق أجبان', name_latin: 'Assiette Fromages', price: 600, category: 'Entrées', is_available: true, display_order: 3 },
+];
 
 function newUuid(n) {
   return `ec1ec482-b001-4000-8000-${String(n).padStart(12, '0')}`;
@@ -167,8 +163,8 @@ function buildRow({
     is_low_sodium: false,
     variants: finalVariants,
     pricing_options: finalPricing,
-    // Global supplement حميص on all food items (not drinks, and not حميص itself)
-    supplements: !is_drink && name !== 'حميص' ? [GLOBAL_HMISS_SUPPLEMENT] : [],
+    // Global supplements (حميص، لبن، كسرة، طبق أجبان) on all food items
+    supplements: !is_drink ? GLOBAL_SUPPS.filter(s => s.name_ar !== name) : [],
     is_limited_offer: false,
     offer_types: [],
     tax_free: false,
