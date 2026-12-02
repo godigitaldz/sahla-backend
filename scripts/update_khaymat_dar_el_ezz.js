@@ -37,7 +37,7 @@ const EXISTING_IMGS = {
   PASTA: 'https://pub-1c3c887b3e4646a1a2129e606543df48.r2.dev/Pasta.png',
   CHORBA: 'https://wtowqpejzxlsmgywkjvn.supabase.co/storage/v1/object/public/menu-item-images/menu-items/ec1ec482-50b4-48a1-8bec-1b77d59435d9/982ad202-0d70-45cd-aedc-a1b55094ae23/food_0_1777272023654.png',
   SOUPE_LEGUMES: 'https://wtowqpejzxlsmgywkjvn.supabase.co/storage/v1/object/public/menu-item-images/menu-items/ec1ec482-50b4-48a1-8bec-1b77d59435d9/7edc735a-85b4-477c-a081-a46b7067f103/food_0_1777271936023.png',
-  SALADE_VARIEE: 'https://pub-1c3c887b3e4646a1a2129e606543df48.r2.dev/Salade.png',
+  SALADE: 'https://pub-1c3c887b3e4646a1a2129e606543df48.r2.dev/Salade.png',
   KESRA: 'https://pub-1c3c887b3e4646a1a2129e606543df48.r2.dev/Ksra%20Zrda/rkhsas.png',
   VIANDE_VAPEUR: 'https://wtowqpejzxlsmgywkjvn.supabase.co/storage/v1/object/public/menu-item-images/menu-items/ec1ec482-50b4-48a1-8bec-1b77d59435d9/3ef13438-4dd9-40c8-a928-e4599820a0df/food_0_1777270918290.png',
   CUISSE_POULET: 'https://wtowqpejzxlsmgywkjvn.supabase.co/storage/v1/object/public/menu-item-images/menu-items/ec1ec482-50b4-48a1-8bec-1b77d59435d9/4f48c5ac-79b0-4d76-97cf-a86ec5786ea6/food_0_1777270871882.png',
@@ -48,6 +48,17 @@ const EXISTING_IMGS = {
   CANETTE: 'https://wtowqpejzxlsmgywkjvn.supabase.co/storage/v1/object/public/drink_images/cannete_coca.jpg',
   SODA_1L: 'https://wtowqpejzxlsmgywkjvn.supabase.co/storage/v1/object/public/drink_images/soda_1l.png',
   JUS_NATUREL: 'https://pub-1c3c887b3e4646a1a2129e606543df48.r2.dev/Seven%20Eleven/Jus_Nature.png',
+};
+
+const GLOBAL_HMISS_SUPPLEMENT = {
+  id: 'dar-el-ezz-supp-hmiss',
+  name: 'Hmiss',
+  name_ar: 'حميص',
+  name_latin: 'Hmiss',
+  price: 200,
+  category: 'Entrées',
+  is_available: true,
+  display_order: 0,
 };
 
 function newUuid(n) {
@@ -64,7 +75,67 @@ function buildRow({
   image,
   is_drink = false,
   is_traditional = false,
+  variants = null,
 }) {
+  let finalVariants = [];
+  let finalPricing = [];
+
+  if (variants && variants.length > 0) {
+    finalVariants = variants.map((v, i) => {
+      const vId = `${id}-v${i}`;
+      return {
+        id: vId,
+        name: v.name_ar,
+        name_ar: v.name_ar,
+        name_latin: v.name_latin,
+        description: '',
+        description_ar: '',
+        description_latin: '',
+        is_default: i === 0,
+        is_available: true,
+        display_order: i,
+        menu_item_id: id,
+      };
+    });
+    finalPricing = finalVariants.map((v, i) => ({
+      id: `${v.id}-p`,
+      variant_id: v.id,
+      menu_item_id: id,
+      size: '',
+      size_ar: '',
+      size_latin: '',
+      portion: '',
+      price: variants[i].price ?? price,
+      is_default: i === 0,
+      display_order: i,
+      offer_types: [],
+      offer_details: {},
+      is_limited_offer: false,
+      free_drinks_included: false,
+      free_drinks_list: [],
+      free_drinks_quantity: 1,
+    }));
+  } else {
+    finalPricing = [
+      {
+        id: `${id}-p0`,
+        size: '',
+        size_ar: '',
+        size_latin: '',
+        portion: '',
+        price,
+        is_default: true,
+        display_order: 0,
+        offer_types: [],
+        offer_details: {},
+        is_limited_offer: false,
+        free_drinks_included: false,
+        free_drinks_list: [],
+        free_drinks_quantity: 1,
+      },
+    ];
+  }
+
   return {
     id,
     restaurant_id: RID,
@@ -93,26 +164,10 @@ function buildRow({
     is_gluten_free: false,
     is_dairy_free: false,
     is_low_sodium: false,
-    variants: [],
-    pricing_options: [
-      {
-        id: `${id}-p0`,
-        size: '',
-        size_ar: '',
-        size_latin: '',
-        portion: '',
-        price,
-        is_default: true,
-        display_order: 0,
-        offer_types: [],
-        offer_details: {},
-        is_limited_offer: false,
-        free_drinks_included: false,
-        free_drinks_list: [],
-        free_drinks_quantity: 1,
-      },
-    ],
-    supplements: [],
+    variants: finalVariants,
+    pricing_options: finalPricing,
+    // Global supplement حميص on all food items (not drinks, and not حميص itself)
+    supplements: !is_drink && name !== 'حميص' ? [GLOBAL_HMISS_SUPPLEMENT] : [],
     is_limited_offer: false,
     offer_types: [],
     tax_free: false,
@@ -129,33 +184,13 @@ function buildRow({
 async function run() {
   const NOW = new Date().toISOString();
 
-  // 1. Update restaurant phone & address
-  const { error: rErr } = await supabaseAdmin
-    .from('restaurants')
-    .update({
-      phone: '0561559418',
-      address_line1: 'مقابل مديرية الحماية المدنية، بالقرب من الرومبوا، طريق باتنة',
-      updated_at: NOW,
-    })
-    .eq('id', RID);
-  if (rErr) throw rErr;
-  console.log('Updated restaurant phone & address.');
-
-  // 2. Delete the 3 unlisted items + duplicate لحم عجل مفور + old عصير صغير
-  const idsToDelete = [
-    '60e8aa08-1e34-4902-8874-72a4dbf219a1', // بومفور
-    '111aa2eb-0595-40c2-9103-19fb7a68908d', // بيري
-    'e3249945-4339-4dcd-b070-7964dc28e50b', // شكشوكة
-    '23ac68d3-1e7a-4b4a-8625-1a83c917edaf', // لحم عجل مفور (merged into لحم مفور)
-  ];
+  // Delete all existing menu items for RID so unified Brochettes & Salade replace the split rows cleanly
   const { error: delErr } = await supabaseAdmin
     .from('menu_items')
     .delete()
-    .in('id', idsToDelete);
+    .eq('restaurant_id', RID);
   if (delErr) throw delErr;
-  console.log('Removed 3 unlisted items (بومفور, بيري, شكشوكة) + duplicate لحم عجل مفور.');
 
-  // 3. Complete menu list (existing IDs preserved where possible + deterministic IDs for new items)
   let newIdx = 1;
   const rows = [
     // --- أطباق تقليدية ---
@@ -182,30 +217,52 @@ async function run() {
     buildRow({ id: '7edc735a-85b4-477c-a081-a46b7067f103', name: 'حساء خضر بالدجاج', name_latin: 'Soupe Légumes Poulet', price: 300, cat: CATS.SOUPE, cuisineId: CUISINES.TRADITIONAL, image: EXISTING_IMGS.SOUPE_LEGUMES }),
     buildRow({ id: newUuid(newIdx++), name: 'بوراك بالدجاج', name_latin: 'Bourak Poulet', price: 150, cat: CATS.BOURAK, cuisineId: CUISINES.TRADITIONAL, image: null, is_traditional: true }),
 
-    // --- مقبلات باردة وسلطات ---
-    buildRow({ id: newUuid(newIdx++), name: 'سلطة خضراء', name_latin: 'Salade Verte', price: 250, cat: CATS.SALADE, cuisineId: CUISINES.HEALTHY, image: null }),
-    buildRow({ id: newUuid(newIdx++), name: 'سلطة جزائرية', name_latin: 'Salade Algérienne', price: 250, cat: CATS.SALADE, cuisineId: CUISINES.HEALTHY, image: null }),
-    buildRow({ id: newUuid(newIdx++), name: 'سلطة ماسيدوان', name_latin: 'Salade Macédoine', price: 250, cat: CATS.SALADE, cuisineId: CUISINES.HEALTHY, image: null }),
-    buildRow({ id: newUuid(newIdx++), name: 'سلطة روسية', name_latin: 'Salade Russe', price: 250, cat: CATS.SALADE, cuisineId: CUISINES.HEALTHY, image: null }),
-    buildRow({ id: newUuid(newIdx++), name: 'سلطة المعكرونة', name_latin: 'Salade de Pâtes', price: 250, cat: CATS.SALADE, cuisineId: CUISINES.HEALTHY, image: null }),
-    buildRow({ id: newUuid(newIdx++), name: 'طبق سلطة متنوع', name_latin: 'Assiette Salade Variée', price: 450, cat: CATS.SALADE, cuisineId: CUISINES.HEALTHY, image: EXISTING_IMGS.SALADE_VARIEE }),
+    // --- مقبلات باردة وسلطات (Salade unified as 1 item with variants) ---
+    buildRow({
+      id: newUuid(newIdx++),
+      name: 'سلطة',
+      name_latin: 'Salade',
+      price: 250,
+      cat: CATS.SALADE,
+      cuisineId: CUISINES.HEALTHY,
+      image: EXISTING_IMGS.SALADE,
+      variants: [
+        { name_ar: 'سلطة خضراء', name_latin: 'Salade Verte', price: 250 },
+        { name_ar: 'سلطة جزائرية', name_latin: 'Salade Algérienne', price: 250 },
+        { name_ar: 'سلطة ماسيدوان', name_latin: 'Salade Macédoine', price: 250 },
+        { name_ar: 'سلطة روسية', name_latin: 'Salade Russe', price: 250 },
+        { name_ar: 'سلطة المعكرونة', name_latin: 'Salade de Pâtes', price: 250 },
+        { name_ar: 'طبق سلطة متنوع', name_latin: 'Assiette Salade Variée', price: 450 },
+      ],
+    }),
     buildRow({ id: newUuid(newIdx++), name: 'حميص', name_latin: 'Hmiss', price: 200, cat: CATS.ENTREES, cuisineId: CUISINES.TRADITIONAL, image: null, is_traditional: true }),
     buildRow({ id: newUuid(newIdx++), name: 'لبن', name_latin: 'Lben', price: 70, cat: CATS.ENTREES, cuisineId: CUISINES.TRADITIONAL, image: null, is_traditional: true }),
     buildRow({ id: newUuid(newIdx++), name: 'كسرة', name_latin: 'Kesra', price: 100, cat: CATS.ENTREES, cuisineId: CUISINES.TRADITIONAL, image: EXISTING_IMGS.KESRA, is_traditional: true }),
     buildRow({ id: newUuid(newIdx++), name: 'طبق أجبان', name_latin: 'Assiette Fromages', price: 600, cat: CATS.ENTREES, cuisineId: CUISINES.TRADITIONAL, image: null }),
 
-    // --- مشويات / لحوم ---
-    buildRow({ id: newUuid(newIdx++), name: 'بروشات إسكالوب', name_latin: 'Brochettes Escalope', price: 50, cat: CATS.BROCHETTES, cuisineId: CUISINES.GRILLS, image: null }),
-    buildRow({ id: newUuid(newIdx++), name: 'بروشات لحم', name_latin: 'Brochettes Viande', price: 100, cat: CATS.BROCHETTES, cuisineId: CUISINES.GRILLS, image: null }),
-    buildRow({ id: newUuid(newIdx++), name: 'بروشات كبدة خروف', name_latin: 'Brochettes Foie', price: 150, cat: CATS.BROCHETTES, cuisineId: CUISINES.GRILLS, image: null }),
-    buildRow({ id: newUuid(newIdx++), name: 'بروشات شيش كباب', name_latin: 'Brochettes Chiche Kebab', price: 150, cat: CATS.BROCHETTES, cuisineId: CUISINES.GRILLS, image: null }),
+    // --- مشويات / لحوم (Brochettes unified as 1 item with variants) ---
+    buildRow({
+      id: newUuid(newIdx++),
+      name: 'بروشات',
+      name_latin: 'Brochettes',
+      price: 50,
+      cat: CATS.BROCHETTES,
+      cuisineId: CUISINES.GRILLS,
+      image: null,
+      variants: [
+        { name_ar: 'بروشات إسكالوب', name_latin: 'Brochettes Escalope', price: 50 },
+        { name_ar: 'بروشات لحم', name_latin: 'Brochettes Viande', price: 100 },
+        { name_ar: 'بروشات كبدة خروف', name_latin: 'Brochettes Foie', price: 150 },
+        { name_ar: 'بروشات شيش كباب', name_latin: 'Brochettes Chiche Kebab', price: 150 },
+      ],
+    }),
     buildRow({ id: '3ef13438-4dd9-40c8-a928-e4599820a0df', name: 'لحم مفور', name_latin: 'Viande Vapeur', price: 1000, cat: CATS.CHICKEN_MEAT, cuisineId: CUISINES.TRADITIONAL, image: EXISTING_IMGS.VIANDE_VAPEUR, is_traditional: true }),
     buildRow({ id: '4f48c5ac-79b0-4d76-97cf-a86ec5786ea6', name: 'فخذ دجاج متبل ومحمر', name_latin: 'Cuisse de Poulet Rôtie', price: 350, cat: CATS.CHICKEN_MEAT, cuisineId: CUISINES.TRADITIONAL, image: EXISTING_IMGS.CUISSE_POULET }),
     buildRow({ id: '1cb4de5d-1437-435f-8d45-0e2f6f604c79', name: 'بوزلوف', name_latin: 'Bouzellouf', price: 1500, cat: CATS.CHICKEN_MEAT, cuisineId: CUISINES.TRADITIONAL, image: EXISTING_IMGS.BOUZELLOUF, is_traditional: true }),
 
     // --- Drinks ---
-    buildRow({ id: '13298c46-e174-4821-85f0-f8265c978313', name: 'ماء (حجم صغير)', name_latin: 'Eau Minérale 0.5 L', price: 30, cat: CATS.DRINKS, cuisineId: null, image: EXISTING_IMGS.EAU_PETITE, is_drink: true }),
     buildRow({ id: 'cd70718e-1d08-430d-8f95-cf115467a663', name: 'ماء (حجم كبير)', name_latin: 'Eau Minérale 1.5 L', price: 50, cat: CATS.DRINKS, cuisineId: null, image: EXISTING_IMGS.EAU_GRANDE, is_drink: true }),
+    buildRow({ id: '13298c46-e174-4821-85f0-f8265c978313', name: 'ماء (حجم صغير)', name_latin: 'Eau Minérale 0.5 L', price: 30, cat: CATS.DRINKS, cuisineId: null, image: EXISTING_IMGS.EAU_PETITE, is_drink: true }),
     buildRow({ id: '863a4eb3-e470-45f1-b7b0-67ed02978ea4', name: 'مشروب غازي (33 سل)', name_latin: 'Soda 33 cl', price: 100, cat: CATS.DRINKS, cuisineId: null, image: EXISTING_IMGS.SODA_33CL, is_drink: true }),
     buildRow({ id: '0c0a5aa4-9a4a-4cf8-a5a8-d0e996003a28', name: 'مشروب غازي (كانات)', name_latin: 'Canette 33 cl', price: 100, cat: CATS.DRINKS, cuisineId: null, image: EXISTING_IMGS.CANETTE, is_drink: true }),
     buildRow({ id: 'ac4a7e5a-30e0-484c-8a2d-a70ef8ca743b', name: 'مشروب غازي (1 ل)', name_latin: 'Soda 1 L', price: 150, cat: CATS.DRINKS, cuisineId: null, image: EXISTING_IMGS.SODA_1L, is_drink: true }),
@@ -213,27 +270,6 @@ async function run() {
     buildRow({ id: newUuid(newIdx++), name: 'عصير فواكه طبيعي', name_latin: 'Jus de Fruits Naturel', price: 250, cat: CATS.DRINKS, cuisineId: null, image: EXISTING_IMGS.JUS_NATUREL, is_drink: true }),
   ];
 
-  // Check existing IDs for ماء صغير, مشروبات معلبة, عصير صغير so we don't duplicate
-  const { data: currDrinks } = await supabaseAdmin
-    .from('menu_items')
-    .select('id, name')
-    .eq('restaurant_id', RID)
-    .in('name', ['ماء صغير', 'مشروبات معلبة', 'عصير صغير']);
-
-  for (const cd of currDrinks || []) {
-    if (cd.name === 'ماء صغير') {
-      const target = rows.find(r => r.name === 'ماء (حجم صغير)');
-      if (target) { target.id = cd.id; target.pricing_options[0].id = `${cd.id}-p0`; }
-    } else if (cd.name === 'مشروبات معلبة') {
-      const target = rows.find(r => r.name === 'مشروب غازي (كانات)');
-      if (target) { target.id = cd.id; target.pricing_options[0].id = `${cd.id}-p0`; }
-    } else if (cd.name === 'عصير صغير') {
-      const target = rows.find(r => r.name === 'ليمون طبيعي');
-      if (target) { target.id = cd.id; target.pricing_options[0].id = `${cd.id}-p0`; }
-    }
-  }
-
-  // Upsert in batches of 5
   const batchSize = 5;
   for (let i = 0; i < rows.length; i += batchSize) {
     const batch = rows.slice(i, i + batchSize).map(r => ({ ...r, updated_at: NOW }));
@@ -242,7 +278,7 @@ async function run() {
     console.log(`  Upserted ${i + 1}..${Math.min(i + batchSize, rows.length)}`);
   }
 
-  console.log(`Successfully updated خيمة دار العز with ${rows.length} total items!`);
+  console.log(`Done! ${rows.length} items (unified Brochettes & Salade + global Hmiss supplement).`);
 }
 
 run().catch(err => {
