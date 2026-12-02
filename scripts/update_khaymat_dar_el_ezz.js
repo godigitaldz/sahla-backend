@@ -208,9 +208,9 @@ async function run() {
     buildRow({ id: newUuid(newIdx++), name: 'دوارة الخروف', name_latin: 'Douara', price: 600, cat: CATS.PLATS, cuisineId: CUISINES.TRADITIONAL, image: null, is_traditional: true }),
     buildRow({ id: '2b5f544c-5e9c-4f4e-9ddd-a411b2faa8c6', name: 'أرز بسمتي', name_latin: 'Riz Basmati', price: 300, cat: CATS.PLATS, cuisineId: CUISINES.TRADITIONAL, image: EXISTING_IMGS.RIZ }),
     buildRow({ id: newUuid(newIdx++), name: 'جلبانة بكريات الدجاج', name_latin: 'Djelbana Boulettes Poulet', price: 600, cat: CATS.PLATS, cuisineId: CUISINES.TRADITIONAL, image: null }),
-    buildRow({ id: newUuid(newIdx++), name: 'غراتان بالدجاج', name_latin: 'Gratin Poulet', price: 500, cat: CATS.PLATS, cuisineId: CUISINES.TRADITIONAL, image: EXISTING_IMGS.GRATIN }),
-    buildRow({ id: newUuid(newIdx++), name: 'باستا 3 أجبان', name_latin: 'Pasta 3 Fromages', price: 500, cat: CATS.PLATS, cuisineId: CUISINES.TRADITIONAL, image: EXISTING_IMGS.PASTA }),
-    buildRow({ id: newUuid(newIdx++), name: 'بطاطا كوشة', name_latin: 'Batata Koucha', price: 400, cat: CATS.PLATS, cuisineId: CUISINES.TRADITIONAL, image: null, is_traditional: true }),
+    buildRow({ id: newUuid(newIdx++), name: 'غراتان بالدجاج', name_latin: 'Gratin Poulet', price: 500, cat: CATS.GRATIN, cuisineId: CUISINES.FAST_FOOD, image: EXISTING_IMGS.GRATIN }),
+    buildRow({ id: newUuid(newIdx++), name: 'باستا 3 أجبان', name_latin: 'Pasta 3 Fromages', price: 500, cat: CATS.PASTA, cuisineId: CUISINES.FAST_FOOD, image: EXISTING_IMGS.PASTA }),
+    buildRow({ id: newUuid(newIdx++), name: 'بطاطا كوشة', name_latin: 'Batata Koucha', price: 400, cat: CATS.TRADITIONAL, cuisineId: CUISINES.TRADITIONAL, image: null, is_traditional: true }),
 
     // --- مقبلات ساخنة ---
     buildRow({ id: '982ad202-0d70-45cd-aedc-a1b55094ae23', name: 'شربة فريك', name_latin: 'Chorba Frik', price: 300, cat: CATS.SOUPE, cuisineId: CUISINES.TRADITIONAL, image: EXISTING_IMGS.CHORBA, is_traditional: true }),
