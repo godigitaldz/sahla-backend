@@ -51,6 +51,12 @@ const EXISTING_IMGS = {
   CANETTE: 'https://wtowqpejzxlsmgywkjvn.supabase.co/storage/v1/object/public/drink_images/cannete_coca.jpg',
   SODA_1L: 'https://wtowqpejzxlsmgywkjvn.supabase.co/storage/v1/object/public/drink_images/soda_1l.png',
   JUS_NATUREL: 'https://pub-1c3c887b3e4646a1a2129e606543df48.r2.dev/Seven%20Eleven/Jus_Nature.png',
+  BOURAK: 'https://pub-1c3c887b3e4646a1a2129e606543df48.r2.dev/Traditional/%D8%A8%D9%88%D8%B1%D8%A7%D9%83.png',
+  BROCHETTES: 'https://pub-66ae0208f9aa4258a7d4e176cd1b62df.r2.dev/Brochettes.png',
+  BROCHETTE_ESCALOPE: 'https://pub-1c3c887b3e4646a1a2129e606543df48.r2.dev/Brochettes/Brochette%20escalope.png',
+  BROCHETTE_MEAT: 'https://pub-1c3c887b3e4646a1a2129e606543df48.r2.dev/Brochettes/brochettes%20meat.png',
+  BROCHETTE_KEBDA: 'https://pub-1c3c887b3e4646a1a2129e606543df48.r2.dev/Brochettes/brochettes%20kebda.png',
+  BROCHETTE_MARINI: 'https://pub-1c3c887b3e4646a1a2129e606543df48.r2.dev/Brochettes/brochettes%20marini.png',
 };
 
 const GLOBAL_SUPPS = [
@@ -95,6 +101,7 @@ function buildRow({
         is_available: true,
         display_order: i,
         menu_item_id: id,
+        ...(v.image ? { image: v.image } : {}),
       };
     });
     finalPricing = finalVariants.map((v, i) => ({
@@ -214,7 +221,7 @@ async function run() {
     // --- مقبلات ساخنة ---
     buildRow({ id: '982ad202-0d70-45cd-aedc-a1b55094ae23', name: 'شربة فريك', name_latin: 'Chorba Frik', price: 300, cat: CATS.SOUPE, cuisineId: CUISINES.ENTREES_CHAUDES, image: EXISTING_IMGS.CHORBA, is_traditional: true }),
     buildRow({ id: '7edc735a-85b4-477c-a081-a46b7067f103', name: 'حساء خضر بالدجاج', name_latin: 'Soupe Légumes Poulet', price: 300, cat: CATS.SOUPE, cuisineId: CUISINES.ENTREES_CHAUDES, image: EXISTING_IMGS.SOUPE_LEGUMES }),
-    buildRow({ id: newUuid(newIdx++), name: 'بوراك بالدجاج', name_latin: 'Bourak Poulet', price: 150, cat: CATS.BOURAK, cuisineId: CUISINES.ENTREES_CHAUDES, image: null, is_traditional: true }),
+    buildRow({ id: newUuid(newIdx++), name: 'بوراك بالدجاج', name_latin: 'Bourak Poulet', price: 150, cat: CATS.BOURAK, cuisineId: CUISINES.ENTREES_CHAUDES, image: EXISTING_IMGS.BOURAK, is_traditional: true }),
 
     // --- مقبلات باردة وسلطات (Salade unified as 1 item with variants) ---
     buildRow({
@@ -247,12 +254,12 @@ async function run() {
       price: 50,
       cat: CATS.BROCHETTES,
       cuisineId: CUISINES.GRILLS,
-      image: null,
+      image: EXISTING_IMGS.BROCHETTES,
       variants: [
-        { name_ar: 'بروشات إسكالوب', name_latin: 'Brochettes Escalope', price: 50 },
-        { name_ar: 'بروشات لحم', name_latin: 'Brochettes Viande', price: 100 },
-        { name_ar: 'بروشات كبدة خروف', name_latin: 'Brochettes Foie', price: 150 },
-        { name_ar: 'بروشات شيش كباب', name_latin: 'Brochettes Chiche Kebab', price: 150 },
+        { name_ar: 'بروشات إسكالوب', name_latin: 'Brochettes Escalope', price: 50, image: EXISTING_IMGS.BROCHETTE_ESCALOPE },
+        { name_ar: 'بروشات لحم', name_latin: 'Brochettes Viande', price: 100, image: EXISTING_IMGS.BROCHETTE_MEAT },
+        { name_ar: 'بروشات كبدة خروف', name_latin: 'Brochettes Foie', price: 150, image: EXISTING_IMGS.BROCHETTE_KEBDA },
+        { name_ar: 'بروشات شيش كباب', name_latin: 'Brochettes Chiche Kebab', price: 150, image: EXISTING_IMGS.BROCHETTE_MARINI },
       ],
     }),
     buildRow({ id: '3ef13438-4dd9-40c8-a928-e4599820a0df', name: 'لحم مفور', name_latin: 'Viande Vapeur', price: 1000, cat: CATS.CHICKEN_MEAT, cuisineId: CUISINES.TRADITIONAL, image: EXISTING_IMGS.VIANDE_VAPEUR, is_traditional: true }),
