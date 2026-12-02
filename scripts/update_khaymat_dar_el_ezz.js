@@ -10,6 +10,7 @@ const CUISINES = {
   FAST_FOOD: 'e5021b58-9273-4d84-a56a-05da539f79db',
   HEALTHY: '13a11997-2175-4057-9129-4f4b639d8db6',
   ENTREES_FROIDES: 'ec1ec482-c001-4000-8000-000000000001',
+  ENTREES_CHAUDES: 'ec1ec482-c002-4000-8000-000000000002',
 };
 
 const CATS = {
@@ -209,9 +210,9 @@ async function run() {
     buildRow({ id: newUuid(newIdx++), name: 'بطاطا كوشة', name_latin: 'Batata Koucha', price: 400, cat: CATS.TRADITIONAL, cuisineId: CUISINES.TRADITIONAL, image: null, is_traditional: true }),
 
     // --- مقبلات ساخنة ---
-    buildRow({ id: '982ad202-0d70-45cd-aedc-a1b55094ae23', name: 'شربة فريك', name_latin: 'Chorba Frik', price: 300, cat: CATS.SOUPE, cuisineId: CUISINES.TRADITIONAL, image: EXISTING_IMGS.CHORBA, is_traditional: true }),
-    buildRow({ id: '7edc735a-85b4-477c-a081-a46b7067f103', name: 'حساء خضر بالدجاج', name_latin: 'Soupe Légumes Poulet', price: 300, cat: CATS.SOUPE, cuisineId: CUISINES.TRADITIONAL, image: EXISTING_IMGS.SOUPE_LEGUMES }),
-    buildRow({ id: newUuid(newIdx++), name: 'بوراك بالدجاج', name_latin: 'Bourak Poulet', price: 150, cat: CATS.BOURAK, cuisineId: CUISINES.TRADITIONAL, image: null, is_traditional: true }),
+    buildRow({ id: '982ad202-0d70-45cd-aedc-a1b55094ae23', name: 'شربة فريك', name_latin: 'Chorba Frik', price: 300, cat: CATS.SOUPE, cuisineId: CUISINES.ENTREES_CHAUDES, image: EXISTING_IMGS.CHORBA, is_traditional: true }),
+    buildRow({ id: '7edc735a-85b4-477c-a081-a46b7067f103', name: 'حساء خضر بالدجاج', name_latin: 'Soupe Légumes Poulet', price: 300, cat: CATS.SOUPE, cuisineId: CUISINES.ENTREES_CHAUDES, image: EXISTING_IMGS.SOUPE_LEGUMES }),
+    buildRow({ id: newUuid(newIdx++), name: 'بوراك بالدجاج', name_latin: 'Bourak Poulet', price: 150, cat: CATS.BOURAK, cuisineId: CUISINES.ENTREES_CHAUDES, image: null, is_traditional: true }),
 
     // --- مقبلات باردة وسلطات (Salade unified as 1 item with variants) ---
     buildRow({
