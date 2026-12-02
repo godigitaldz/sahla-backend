@@ -28,7 +28,9 @@ export async function sendPushWithDispatch({
 }) {
   const startTime = Date.now();
   const ids = normalizeUserIds(userIds);
-  const safeCohort = cohort === 'user' ? 'user' : 'admin';
+  const VALID_COHORTS = new Set(['admin', 'user', 'courier', 'restaurant_ops', 'restaurant']);
+  const normalizedCohort = String(cohort || '').trim().toLowerCase();
+  const safeCohort = VALID_COHORTS.has(normalizedCohort) ? normalizedCohort : 'admin';
 
   if (!ids.length) {
     if (dedupe && dispatchKey) {
