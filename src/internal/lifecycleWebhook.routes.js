@@ -10,6 +10,7 @@ import { runPendingOrdersPollOnce } from '../services/pendingOrdersPoller.js';
 import { runPickupDelayAdminAlertsOnce } from '../services/pickupDelayAdminAlertsPoller.js';
 import { runParcelWaitingAdminAlertsOnce } from '../services/parcelWaitingAdminAlertsPoller.js';
 import { runWebOrderPushOutboxDrainerOnce } from '../services/webOrderPushOutboxDrainer.js';
+import { runCustomerOrderStatusOutboxDrainerOnce } from '../services/customerOrderStatusOutboxDrainer.js';
 import { runLifecycleSelfHealOnce } from '../services/lifecycleSelfHealService.js';
 import { runLifecycleBootstrapOnce } from '../services/lifecycleBootstrapService.js';
 import { runPreparingUnassignedRebroadcastOnce } from '../services/preparingUnassignedRebroadcastPoller.js';
@@ -351,6 +352,17 @@ async function runCronTick(req, res) {
     }
   } else {
     result.parcel_alerts = { skipped: true, reason: 'budget_exhausted' };
+  }
+
+  if (remainingMs() > 5_000) {
+    try {
+      result.customer_order_status_drainer = await runCustomerOrderStatusOutboxDrainerOnce({ logger: log });
+    } catch (e) {
+      result.errors.push({ stage: 'customer_order_status_drainer', error: e?.message || String(e) });
+      log.error('cron customer order status drainer failed', { error: e?.message });
+    }
+  } else {
+    result.customer_order_status_drainer = { skipped: true, reason: 'budget_exhausted' };
   }
 
   if (remainingMs() > 5_000) {

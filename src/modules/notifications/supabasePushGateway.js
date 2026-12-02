@@ -15,7 +15,14 @@ function pushAuthToken() {
 }
 
 export class SupabasePushGateway {
-  async sendPush({ userIds, title, body, data, forceActivateInactiveTokens = false }) {
+  async sendPush({
+    userIds,
+    title,
+    body,
+    data,
+    forceActivateInactiveTokens = false,
+    persistNotification = false,
+  }) {
     const ids = [...new Set((userIds || []).map((v) => String(v || '').trim()).filter(Boolean))];
     if (!ids.length) return { success: false, total_sent: 0, reason: 'no_recipients' };
 
@@ -39,12 +46,13 @@ export class SupabasePushGateway {
             apikey: token,
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({
+            body: JSON.stringify({
             user_ids: chunk,
             title,
             body,
             data: data || {},
             force_activate_inactive_tokens: Boolean(forceActivateInactiveTokens),
+            ...(persistNotification ? { persist_notification: true } : {}),
           }),
         });
 
