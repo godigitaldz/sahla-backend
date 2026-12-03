@@ -296,10 +296,10 @@ async function main() {
 
   // 5. Daily LTO Offer
   const ltoId = 'f11e0003-0000-4000-8000-000000000001';
-  const startUtcTz = '2026-12-03T09:30:00+00:00';
-  const endUtcTz = '2026-12-03T19:00:00+00:00';
-  const startUtcZ = '2026-12-03T09:30:00Z';
-  const endUtcZ = '2026-12-03T19:00:00Z';
+  const startUtcTz = '2026-12-02T23:00:00+00:00';
+  const endUtcTz = '2026-12-03T22:59:59+00:00';
+  const startUtcZ = '2026-12-02T23:00:00Z';
+  const endUtcZ = '2026-12-03T22:59:59Z';
   const bundleItems = [
     { name: 'Pizza Margherita', name_ar: 'بيتزا مارغريت', quantity: 1, name_latin: 'Pizza Margherita' },
     { name: 'Malfouf Shawarma', name_ar: 'ملفوف شاورما', quantity: 1, name_latin: 'Malfouf Shawarma' },
@@ -342,8 +342,8 @@ async function main() {
       discount_amount: 200,
       discount_type: 'fixed_special_price',
       bundle_items: bundleItems,
-      daily_schedule: { open: '10:30:00', close: '20:00:00' },
-      recurrence_anchor: { dow: 4, epoch_date: '2026-12-03', start_time: '10:30:00', end_time: '20:00:00' },
+      daily_schedule: { open: '00:00:00', close: '23:59:59' },
+      recurrence_anchor: { dow: 4, epoch_date: '2026-12-03', start_time: '00:00:00', end_time: '23:59:59' },
     },
     variants: [
       {
