@@ -18,7 +18,7 @@ const LOGO_AND_COVER = 'https://pub-e75807f307834b89a8e0a2463ebb914f.r2.dev/chaw
 const CHAWAT_IMG = 'https://pub-1c3c887b3e4646a1a2129e606543df48.r2.dev/chat%20soug%20larbaa/Chawat.png';
 const LTO_IMG = 'https://pub-1c3c887b3e4646a1a2129e606543df48.r2.dev/chat%20soug%20larbaa/Offer_2x-Chawat_Gazouz-33cl.png';
 
-const CAT_SANDWICH = { id: '842f79fa-b4fc-426d-a73d-11281178bc44', name: 'Sandwich' };
+const CAT_BURGER = { id: '94e67ac0-ff8b-400f-8722-a872cfca15c4', name: 'Burger' };
 const CUISINE_FAST_FOOD = 'e5021b58-9273-4d84-a56a-05da539f79db';
 
 const DAILY_HOURS = Object.fromEntries(
@@ -212,22 +212,22 @@ async function main() {
   const chawatId = 'c4a00002-0001-4000-8000-000000000001';
   const chawatVariantsData = [
     {
-      name_ar: 'شواط فيوند سامبل',
-      name_latin: 'Chawat Viande Simple',
+      name_ar: 'فيوند سامبل',
+      name_latin: 'Viande Simple',
       price: 200,
       desc_ar: 'فيوند و التوابل و طماطم و فلفل و فريت',
       desc_latin: 'Viande hachée, épices, tomates, poivron, frites',
     },
     {
-      name_ar: 'شواط فيوند سبيسيال',
-      name_latin: 'Chawat Viande Spécial',
+      name_ar: 'فيوند سبيسيال',
+      name_latin: 'Viande Spécial',
       price: 250,
       desc_ar: 'فيوند و التوابل و طماطم و فلفل و فريت و بيض و فرماج',
       desc_latin: 'Viande hachée, épices, tomates, poivron, frites, œuf, fromage',
     },
     {
-      name_ar: 'شواط كبدة',
-      name_latin: 'Chawat Kebda',
+      name_ar: 'كبدة',
+      name_latin: 'Kebda',
       price: 300,
       desc_ar: 'كبدة و التوابل و طماطم و فلفل و فريت',
       desc_latin: 'Foie, épices, tomates, poivron, frites',
@@ -298,8 +298,8 @@ async function main() {
       description: 'فيوند أو كبدة مع التوابل و طماطم و فلفل و فريت',
       description_ar: 'فيوند أو كبدة مع التوابل و طماطم و فلفل و فريت',
       description_latin: 'Viande hachée ou foie, épices, tomates, poivron, frites',
-      category: CAT_SANDWICH.name,
-      category_id: CAT_SANDWICH.id,
+      category: CAT_BURGER.name,
+      category_id: CAT_BURGER.id,
       cuisine_type_id: CUISINE_FAST_FOOD,
       price: 200,
       image: CHAWAT_IMG,
