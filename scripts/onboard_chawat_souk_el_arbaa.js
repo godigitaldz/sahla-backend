@@ -208,7 +208,75 @@ async function main() {
     : await supabaseAdmin.from('restaurants').insert({ id: RESTAURANT_ID, ...restPayload });
   if (restErr) throw restErr;
 
-  // 4. Menu items + Daily LTO
+  // 4. Unified Menu Item (شواط with 3 variants) + Daily LTO
+  const chawatId = 'c4a00002-0001-4000-8000-000000000001';
+  const chawatVariantsData = [
+    {
+      name_ar: 'شواط فيوند سامبل',
+      name_latin: 'Chawat Viande Simple',
+      price: 200,
+      desc_ar: 'فيوند و التوابل و طماطم و فلفل و فريت',
+      desc_latin: 'Viande hachée, épices, tomates, poivron, frites',
+    },
+    {
+      name_ar: 'شواط فيوند سبيسيال',
+      name_latin: 'Chawat Viande Spécial',
+      price: 250,
+      desc_ar: 'فيوند و التوابل و طماطم و فلفل و فريت و بيض و فرماج',
+      desc_latin: 'Viande hachée, épices, tomates, poivron, frites, œuf, fromage',
+    },
+    {
+      name_ar: 'شواط كبدة',
+      name_latin: 'Chawat Kebda',
+      price: 300,
+      desc_ar: 'كبدة و التوابل و طماطم و فلفل و فريت',
+      desc_latin: 'Foie, épices, tomates, poivron, frites',
+    },
+  ];
+
+  // Remove previously split items if any
+  await supabaseAdmin
+    .from('menu_items')
+    .delete()
+    .in('id', [
+      'c4a00002-0001-4000-8000-000000000002',
+      'c4a00002-0001-4000-8000-000000000003',
+    ]);
+
+  const chawatVariants = chawatVariantsData.map((v, i) => ({
+    id: `${chawatId}-v${i}`,
+    name: v.name_ar,
+    name_ar: v.name_ar,
+    name_latin: v.name_latin,
+    description: v.desc_latin,
+    description_ar: v.desc_ar,
+    description_latin: v.desc_latin,
+    image: CHAWAT_IMG,
+    is_default: i === 0,
+    is_available: true,
+    display_order: i,
+    menu_item_id: chawatId,
+  }));
+
+  const chawatPricing = chawatVariantsData.map((v, i) => ({
+    id: `${chawatId}-v${i}-p`,
+    variant_id: `${chawatId}-v${i}`,
+    menu_item_id: chawatId,
+    size: '',
+    size_ar: '',
+    size_latin: '',
+    portion: '',
+    price: v.price,
+    is_default: i === 0,
+    display_order: i,
+    offer_types: [],
+    offer_details: {},
+    is_limited_offer: false,
+    free_drinks_included: false,
+    free_drinks_list: [],
+    free_drinks_quantity: 1,
+  }));
+
   const ltoId = 'c4a00003-0000-4000-8000-000000000001';
   const startUtcTz = '2026-12-02T23:00:00+00:00';
   const endUtcTz = '2026-12-03T22:59:59+00:00';
@@ -220,27 +288,40 @@ async function main() {
   ];
 
   const items = [
-    buildItem(1, {
-      name: 'شواط فيوند سامبل',
-      name_latin: 'Chawat Viande Simple',
+    {
+      id: chawatId,
+      restaurant_id: RESTAURANT_ID,
+      restaurant_name: RESTAURANT_NAME,
+      name: 'شواط',
+      name_ar: 'شواط',
+      name_latin: 'Chawat',
+      description: 'فيوند أو كبدة مع التوابل و طماطم و فلفل و فريت',
+      description_ar: 'فيوند أو كبدة مع التوابل و طماطم و فلفل و فريت',
+      description_latin: 'Viande hachée ou foie, épices, tomates, poivron, frites',
+      category: CAT_SANDWICH.name,
+      category_id: CAT_SANDWICH.id,
+      cuisine_type_id: CUISINE_FAST_FOOD,
       price: 200,
-      desc_ar: 'فيوند و التوابل و طماطم و فلفل و فريت',
-      desc_latin: 'Viande hachée, épices, tomates, poivron, frites',
-    }),
-    buildItem(2, {
-      name: 'شواط فيوند سبيسيال',
-      name_latin: 'Chawat Viande Spécial',
-      price: 250,
-      desc_ar: 'فيوند و التوابل و طماطم و فلفل و فريت و بيض و فرماج',
-      desc_latin: 'Viande hachée, épices, tomates, poivron, frites, œuf, fromage',
-    }),
-    buildItem(3, {
-      name: 'شواط كبدة',
-      name_latin: 'Chawat Kebda',
-      price: 300,
-      desc_ar: 'كبدة و التوابل و طماطم و فلفل و فريت',
-      desc_latin: 'Foie, épices, tomates, poivron, frites',
-    }),
+      image: CHAWAT_IMG,
+      images: [CHAWAT_IMG],
+      is_available: true,
+      is_featured: false,
+      is_limited_offer: false,
+      is_drink: false,
+      is_traditional: false,
+      is_spicy: false,
+      spice_level: 0,
+      preparation_time: 15,
+      variants: chawatVariants,
+      pricing_options: chawatPricing,
+      supplements: [],
+      ingredients: [],
+      ingredients_ar: [],
+      ingredients_latin: [],
+      free_drinks_included: false,
+      free_drinks_list: [],
+      free_drinks_quantity: 1,
+    },
     {
       id: ltoId,
       restaurant_id: RESTAURANT_ID,
