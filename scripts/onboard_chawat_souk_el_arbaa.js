@@ -283,7 +283,7 @@ async function main() {
   const startUtcZ = '2026-12-02T23:00:00Z';
   const endUtcZ = '2026-12-03T22:59:59Z';
   const bundleItems = [
-    { name: '2x Chawat', name_ar: 'زوج شواط', quantity: 2, name_latin: '2x Chawat' },
+    { name: '2x Chawat Spécial', name_ar: 'زوج شواط سبيسيال', quantity: 2, name_latin: '2x Chawat Spécial' },
     { name: 'Boisson 33cl', name_ar: 'مشروب 33 سل', quantity: 1, name_latin: 'Boisson 33cl' },
   ];
 
@@ -326,12 +326,12 @@ async function main() {
       id: ltoId,
       restaurant_id: RESTAURANT_ID,
       restaurant_name: RESTAURANT_NAME,
-      name: 'عرض زوج شواط و مشروب 33 سل',
-      name_ar: 'عرض زوج شواط و مشروب 33 سل',
-      name_latin: 'Offre 2x Chawat + Boisson 33cl',
-      description: 'Daily combo: 2x Chawat + Boisson 33cl',
-      description_ar: 'عرض يومي: زوج شواط + مشروب 33 سل',
-      description_latin: 'Daily combo: 2x Chawat + Boisson 33cl',
+      name: 'عرض زوج شواط سبيسيال و مشروب 33 سل',
+      name_ar: 'عرض زوج شواط سبيسيال و مشروب 33 سل',
+      name_latin: 'Offre 2x Chawat Spécial + Boisson 33cl',
+      description: 'Daily combo: 2x Chawat Spécial + Boisson 33cl',
+      description_ar: 'عرض يومي: زوج شواط سبيسيال + مشروب 33 سل',
+      description_latin: 'Daily combo: 2x Chawat Spécial + Boisson 33cl',
       category: 'Limited Time Offer',
       category_id: null,
       cuisine_type_id: CUISINE_FAST_FOOD,
