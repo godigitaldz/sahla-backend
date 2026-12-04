@@ -38,7 +38,7 @@ const DAILY_HOURS = Object.fromEntries(
   ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'].map((d) => [
     d,
     {
-      open: '10:30',
+      open: d === 'friday' ? '17:00' : '10:30',
       close: '20:00',
       isOpen: true,
       breakEnabled: false,
